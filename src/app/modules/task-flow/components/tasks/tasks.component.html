@@ -1,0 +1,29 @@
+<div class="header-container">
+  <h2 class="header">Your tasks</h2>
+  <app-button type="button" otherClasses="sm-btn" (press)="onOpenAddNewTaskPopup()">
+    <svg [style.margin-right.px]="5" width="12" height="12" viewBox="0 0 12 12" fill="none">
+      <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    New task
+  </app-button>
+</div>
+
+
+<div class="filters-container">
+  <app-filter-btn *ngFor="let item of filters" [btnData]="item" [isActive]="currentFilter === item.status"
+    (filter)="onFilter(item.status)" />
+</div>
+
+<section class="tasks-container" *ngIf="isLoading$ | async; else tasksContainer">
+  <app-task-loading *ngFor="let item of [1,2,3]" />
+</section>
+
+<ng-template #tasksContainer>
+  <app-empty-content *ngIf="filteredTasks.length === 0; else tasksList" [message]="emptyMessage" />
+
+  <ng-template #tasksList>
+    <section class="tasks-container">
+      <app-task *ngFor="let task of filteredTasks" [task]="task" />
+    </section>
+  </ng-template>
+</ng-template>

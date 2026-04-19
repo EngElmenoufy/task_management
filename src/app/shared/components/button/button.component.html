@@ -1,0 +1,10 @@
+<button [disabled]="isLoading" [class.btn-primary]="btnStyle === 'primary'"
+  [class.btn-secondary]="btnStyle === 'secondary'" [class.btn-danger]="btnStyle === 'danger'"
+  [class.disable]="isLoading" [class]="'btn ' + otherClasses" [type]="type" (click)="onPress()">
+  <span [style.visibility]="isLoading ? 'hidden' : 'visible'">
+    <ng-content />
+    {{text}}
+  </span>
+
+  <span class="spinner" *ngIf="isLoading"></span>
+</button>

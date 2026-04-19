@@ -1,0 +1,6 @@
+<form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+  <app-input id="email" label="Email" type="email" placeholder="you@example.com" [control]="emailControl" />
+  <app-input id="pass" label="Password" type="password" placeholder="••••••••" [control]="passwordControl" />
+
+  <app-button text="Login" [isLoading]="isLoading" />
+</form>

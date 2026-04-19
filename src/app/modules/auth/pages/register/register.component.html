@@ -1,0 +1,7 @@
+<form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+  <app-input id="full-name" label="Full name" placeholder="Mahmoud Elmenoufy" [control]="fullNameControl" />
+  <app-input id="email" label="Email" type="email" placeholder="you@example.com" [control]="emailControl" />
+  <app-input id="pass" label="Password" type="password" placeholder="Min 8 characters" [control]="passwordControl" />
+
+  <app-button text="Create account" [isLoading]="isLoading" />
+</form>

@@ -1,0 +1,36 @@
+<div [class.completed]="isCompleted" class="task-container">
+  <button class="btn-trigger" type="button" (click)="onToggle()">
+    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff">
+      <path d="M400-304 240-464l56-56 104 104 264-264 56 56-320 320Z" />
+    </svg>
+  </button>
+
+  <div class="content">
+    <div class="title-container">
+      <h3 class="task-title">{{task.title | titlecase}}</h3>
+      <span class="due-date">Due {{dueDate}}</span>
+    </div>
+    <p class="description">{{task.description}}</p>
+
+    <div class="priority-container">
+      <span>Priority: </span>
+      <span class="priority priority-{{priority.toLowerCase()}}">{{priority}}</span>
+    </div>
+  </div>
+
+  <div class="controls-container">
+    <app-icon-button (press)="onOpenEditTaskPopup()">
+      <svg icon width="13" height="13" viewBox="0 0 14 14" fill="none">
+        <path d="M9.5 2.5l2 2L4 12H2v-2L9.5 2.5z" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        </path>
+      </svg>
+    </app-icon-button>
+
+    <app-icon-button btnStyle="danger" (press)="onDelete()">
+      <svg icon width="13" height="13" viewBox="0 0 14 14" fill="none">
+        <path d="M2 4h10M5 4V2.5h4V4M5.5 6.5v4M8.5 6.5v4M3 4l.7 7.5h6.6L11 4" stroke-width="1.4" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+    </app-icon-button>
+  </div>
+</div>

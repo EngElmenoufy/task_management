@@ -1,0 +1,19 @@
+<header class="nav-container">
+  <div class="header-container">
+    <span class="point"></span>
+    <h1 class="title">TaskFlow</h1>
+  </div>
+
+  <div class="control-container">
+    <app-user-name-loading *ngIf="isLoading; else userNameContent" />
+
+    <ng-template #userNameContent>
+      <div class="name-container">
+        <span class="fw-ring">{{userData?.username?.slice(0,1) | uppercase}}</span>
+        <span>{{userData?.username}}</span>
+      </div>
+    </ng-template>
+
+    <app-button btnStyle="danger" type="button" text="Logout" otherClasses="sm-btn" (press)="onLogout()" />
+  </div>
+</header>

@@ -1,0 +1,9 @@
+<section class="boxes-container">
+  <ng-container *ngIf="isLoading$ | async; else summaryContent">
+    <app-summary-box-loading *ngFor="let item of [1,2,3]" />
+  </ng-container>
+
+  <ng-template #summaryContent>
+    <app-summary-box *ngFor="let box of summaryBoxes" [box]="box" />
+  </ng-template>
+</section>

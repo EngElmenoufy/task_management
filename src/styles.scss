@@ -1,1 +1,385 @@
-/* You can add global styles to this file, and also import other style files */
+@import "ngx-toastr/toastr";
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface2: #f1efe8;
+  --border: rgba(0, 0, 0, 0.08);
+  --border2: rgba(0, 0, 0, 0.14);
+  --text: #1a1a1a;
+  --muted: #6b6a65;
+  --hint: #9e9d98;
+  --accent: #534ab7;
+  --accent-light: #eeedfe;
+  --accent-mid: #7f77dd;
+  --accent-text: #3c3489;
+  --green: #3b6d11;
+  --green-bg: #eaf3de;
+  --red: #a32d2d;
+  --red-bg: #fcebeb;
+  --amber: #854f0b;
+  --amber-bg: #faeeda;
+  --loading-color: #e5e7eb;
+  // --loading-color: #f3f4f6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  font-display: swap;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.title {
+  font-family: "Syne", sans-serif;
+}
+
+.btn {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -ms-border-radius: 8px;
+  -o-border-radius: 8px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-transition:
+    background-color 0.2s,
+    color 0.2s;
+  -moz-transition:
+    background-color 0.2s,
+    color 0.2s;
+  -ms-transition:
+    background-color 0.2s,
+    color 0.2s;
+  -o-transition:
+    background-color 0.2s,
+    color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  &.disable {
+    cursor: not-allowed;
+  }
+
+  .spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+    height: 1.25rem;
+    width: 1.25rem;
+    background-color: transparent;
+    border: 0.25rem solid #fff;
+    border-bottom-color: transparent;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    border-radius: 50%;
+    z-index: 100;
+    -webkit-animation: rotation 1s linear infinite;
+    animation: rotation 1s linear infinite;
+  }
+}
+
+@keyframes rotation {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+    -webkit-transform: translate(-50%, -50%) rotate(0deg);
+    -moz-transform: translate(-50%, -50%) rotate(0deg);
+    -ms-transform: translate(-50%, -50%) rotate(0deg);
+    -o-transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+    -webkit-transform: translate(-50%, -50%) rotate(360deg);
+    -moz-transform: translate(-50%, -50%) rotate(360deg);
+    -ms-transform: translate(-50%, -50%) rotate(360deg);
+    -o-transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@mixin transition-colors($bg, $color, $hover-bg, $hover-color) {
+  background-color: $bg;
+  color: $color;
+
+  :not(:has(.disable)) &:hover {
+    background-color: $hover-bg;
+    color: $hover-color;
+  }
+}
+
+.btn-primary {
+  @include transition-colors(
+    var(--accent),
+    var(--surface),
+    var(--accent-text),
+    var(--surface)
+  );
+}
+
+.btn-secondary {
+  @include transition-colors(
+    var(--surface2),
+    var(--muted),
+    var(--surface2),
+    var(--text)
+  );
+}
+
+.btn-danger {
+  @include transition-colors(initial, var(--muted), var(--red-bg), var(--red));
+  border: 1px solid var(--border2);
+
+  &:hover {
+    border-color: #f09595;
+  }
+}
+
+.icon-btn {
+  width: 1.875rem;
+  height: 1.875rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+  -webkit-border-radius: 0.5rem;
+  -moz-border-radius: 0.5rem;
+  -ms-border-radius: 0.5rem;
+  -o-border-radius: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s background-color 0.2s;
+  -webkit-transition: border-color 0.2s background-color 0.2s;
+  -moz-transition: border-color 0.2s background-color 0.2s;
+  -ms-transition: border-color 0.2s background-color 0.2s;
+  -o-transition: border-color 0.2s background-color 0.2s;
+  background-color: var(--surface);
+
+  svg {
+    transition: stroke 0.2s;
+    -webkit-transition: stroke 0.2s;
+    -moz-transition: stroke 0.2s;
+    -ms-transition: stroke 0.2s;
+    -o-transition: stroke 0.2s;
+    stroke: #6b6a65;
+  }
+
+  &.icon-btn-primary:hover {
+    background-color: var(--accent-light);
+    border-color: #afa9ec;
+    color: var(--accent-text);
+
+    svg {
+      stroke: #afa9ec;
+    }
+  }
+
+  &.icon-btn-danger:hover {
+    background-color: var(--red-bg);
+    border-color: #f09595;
+    color: var(--red);
+
+    svg {
+      stroke: #f09595;
+    }
+  }
+}
+
+.sm-btn {
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 0.85rem;
+}
+
+.filter-btn {
+  background-color: var(--surface);
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  -webkit-border-radius: 1.875rem;
+  -moz-border-radius: 1.875rem;
+  -ms-border-radius: 1.875rem;
+  -o-border-radius: 1.875rem;
+  border-radius: 1.875rem;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  -webkit-transition: all 0.2s;
+  -moz-transition: all 0.2s;
+  -ms-transition: all 0.2s;
+  -o-transition: all 0.2s;
+  transition: all 0.2s;
+
+  &.active {
+    background-color: var(--accent-light);
+    border-color: #afa9ec;
+    color: var(--accent-text);
+  }
+}
+
+.form-group {
+  margin-bottom: 1rem;
+
+  .form-label {
+    font-size: 13px;
+    margin-bottom: 7px;
+    display: block;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .form-input {
+    padding: 11px 14px;
+    width: 100%;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+    border-radius: 8px;
+    background-color: var(--surface2);
+    border: 1px solid var(--border2);
+    font-size: 14px;
+    outline: none;
+    -webkit-transition: border-color 0.2s;
+    -moz-transition: border-color 0.2s;
+    -ms-transition: border-color 0.2s;
+    -o-transition: border-color 0.2s;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+  }
+
+  .textarea {
+    resize: vertical;
+    min-height: 4.5rem;
+  }
+
+  .form-select {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.18s;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    -webkit-border-radius: 0.5rem;
+    -moz-border-radius: 0.5rem;
+    -ms-border-radius: 0.5rem;
+    -o-border-radius: 0.5rem;
+  }
+}
+
+.point {
+  display: block;
+  width: 0.6rem;
+  height: 0.6rem;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.name-container {
+  background-color: var(--surface2);
+  padding: 5px 14px 5px 5px;
+  font-size: 13px;
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  -ms-border-radius: 30px;
+  -o-border-radius: 30px;
+  border-radius: 30px;
+  color: var(--muted);
+  border: 1px solid var(--border2);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  .fw-ring {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    border: 1.5px solid var(--accent-mid);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.box {
+  background-color: var(--surface);
+  padding: 1.25rem 1.4rem;
+  -webkit-border-radius: 0.75rem;
+  -moz-border-radius: 0.75rem;
+  -ms-border-radius: 0.75rem;
+  -o-border-radius: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border2);
+}
+
+.task-container {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border2);
+  -webkit-border-radius: 0.75rem;
+  -moz-border-radius: 0.75rem;
+  -ms-border-radius: 0.75rem;
+  -o-border-radius: 0.75rem;
+  border-radius: 0.75rem;
+  background-color: var(--surface);
+  -webkit-transition: border-color 0.2s;
+  -moz-transition: border-color 0.2s;
+  -ms-transition: border-color 0.2s;
+  -o-transition: border-color 0.2s;
+  transition: border-color 0.2s;
+}
+
+.pulse-animation {
+  animation: pulse 1.5s ease-in-out infinite;
+  -webkit-animation: pulse 1.5s ease-in-out infinite;
+
+  @keyframes pulse {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}

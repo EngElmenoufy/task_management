@@ -1,0 +1,6 @@
+<div class="form-group">
+  <label [for]="id" class="form-label">{{label}}</label>
+  <select [id]="id" class="form-select" (change)="onSelect($event)">
+    <option *ngFor="let option of options" [value]="option.value">{{option.label}}</option>
+  </select>
+</div>

@@ -1,0 +1,10 @@
+<div class="form-group">
+  <label [for]="id" class="form-label">{{label}}</label>
+  <textarea *ngIf="type === 'textarea'; else inputTypes" [id]="id" class="form-input textarea"
+    [placeholder]="placeholder" [formControl]="control"></textarea>
+
+  <ng-template #inputTypes>
+    <input [id]="id" class="form-input" [type]="type" [placeholder]="placeholder" [formControl]="control">
+  </ng-template>
+  <app-error-validation [control]="control" [label]="label" [minlength]="minlength" />
+</div>

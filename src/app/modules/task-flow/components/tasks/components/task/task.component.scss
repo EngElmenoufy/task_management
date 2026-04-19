@@ -1,0 +1,123 @@
+.task-container {
+  &:hover {
+    border-color: var(--accent-mid);
+  }
+
+  .btn-trigger {
+    background-color: initial;
+    cursor: pointer;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    border: 2px solid var(--border2);
+    transition: border-color 0.2s;
+    -webkit-transition: border-color 0.2s;
+    -moz-transition: border-color 0.2s;
+    -ms-transition: border-color 0.2s;
+    -o-transition: border-color 0.2s;
+    position: relative;
+    margin: 0.2rem 0;
+
+    svg {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      -webkit-transform: translate(-50%, -50%);
+      -moz-transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+      -o-transform: translate(-50%, -50%);
+    }
+
+    &:hover {
+      border-color: #639922;
+    }
+  }
+
+  .content {
+    .title-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .task-title {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+      }
+
+      .due-date {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .priority-container {
+      display: flex;
+      align-items: center;
+      margin-top: 0.3rem;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+
+      .priority {
+        padding: 0 0.4rem;
+        border-radius: 1rem;
+        -webkit-border-radius: 1rem;
+        -moz-border-radius: 1rem;
+        -ms-border-radius: 1rem;
+        -o-border-radius: 1rem;
+      }
+
+      .priority-low {
+        background-color: var(--green-bg);
+        color: var(--green);
+      }
+
+      .priority-medium {
+        background-color: var(--amber-bg);
+        color: var(--amber);
+      }
+
+      .priority-high {
+        background-color: var(--red-bg);
+        color: var(--red);
+      }
+    }
+  }
+
+  .controls-container {
+    display: flex;
+    // align-items: center;
+    gap: 0.5rem;
+  }
+
+  &.completed {
+    opacity: 0.6;
+
+    .btn-trigger {
+      background: #3b6d11;
+      border-color: #3b6d11;
+
+      svg {
+        display: block;
+      }
+    }
+
+    .content .task-title {
+      text-decoration: line-through;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<app-navbar />
+<main class="container">
+  <app-tasks-summary class="summary" />
+
+  <app-tasks />
+</main>
+
+<app-task-popup *ngIf="isOpenPopup$ | async" />
+
+<ngx-spinner type="ball-climbing-dot">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>

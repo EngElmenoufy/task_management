@@ -1,0 +1,40 @@
+.overlay {
+  position: fixed;
+  // top: 0;
+  // left: 0;
+  // width: 100vw;
+  // height: 100vh;
+  inset: 0;
+  background-color: rgb(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.popup-container {
+  padding: 2rem;
+  background-color: #fff;
+  width: 100%;
+  max-width: 28rem;
+  border-radius: 1rem;
+  -webkit-border-radius: 1rem;
+  -moz-border-radius: 1rem;
+  -ms-border-radius: 1rem;
+  -o-border-radius: 1rem;
+  opacity: 1;
+
+  .title {
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .two-cols {
+    display: grid;
+
+    @media screen and (min-width: 768px) {
+      gap: 1rem;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}

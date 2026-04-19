@@ -1,0 +1,25 @@
+<div class="overlay" (click)="onClose($event)">
+  <div class="popup-container">
+    <h3 class="title">{{popupFor === 'add' ? 'New' : 'Edit'}} task</h3>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      <app-input id="task-title" placeholder="Enter the task's title" [control]="titleControl" label="Title"
+        [minlength]="3" />
+
+      <app-input id="task-description" type="textarea" placeholder="Enter the task's description"
+        [control]="descriptionControl" label="Description" [minlength]="10" />
+
+      <div class="two-cols">
+        <app-select id="task-priority" label="Priority" [control]="priorityControl" [options]="priorityOptions" />
+
+        <app-input id="task-due-date" type="date" placeholder="Enter the task's due date" [control]="dueDateControl"
+          label="Due Date" />
+      </div>
+
+      <div class="two-cols">
+        <app-button btnStyle="secondary" type="button" text="Cancel" (press)="onClose()" />
+        <app-button text="Add task" [isLoading]="isLoading" />
+      </div>
+    </form>
+  </div>
+</div>
